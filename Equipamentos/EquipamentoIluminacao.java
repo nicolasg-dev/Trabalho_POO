@@ -1,5 +1,9 @@
 package Equipamentos;
 public class EquipamentoIluminacao extends Equipamento {
-    double potencia;
-    String tipo;
+    private double potencia;
+    private String tipo;
+
+    public EquipamentoIluminacao(int dias) {
+        super(dias);
+    }
 }

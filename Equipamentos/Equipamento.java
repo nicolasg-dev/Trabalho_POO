@@ -1,7 +1,32 @@
 package Equipamentos;
 public class Equipamento {
-    int codigo;
-    String descricao;
-    double diaria;
+    private boolean disponivel;
+    private int codigo;
+    private String descricao;
+    private double diaria;
+    private int dias;
 
+    public Equipamento(int dias) { // Construtor
+        this.dias = dias;
+    }
+
+    public void alteraCodigo(int codigo){
+        this.codigo = codigo;
+    }
+
+    public void alteraDescricao(String descricao){
+        this.descricao = descricao;
+    }
+
+    public void alteraDiaria(double diaria){
+        this.diaria = diaria;
+    }
+
+    public int getCodigo(){
+        return this.codigo;
+    }
+
+    public void printEquipamento(){
+        System.out.printf("Codigo: %d; Descrição: %s; Valor Diaria %f; Dias: %d\n", this.codigo, this.descricao, this.diaria, this.dias);
+    }
 }

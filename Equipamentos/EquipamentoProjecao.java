@@ -1,5 +1,9 @@
 package Equipamentos;
 public class EquipamentoProjecao extends Equipamento {
-    String resolucao;
-    double luminosidade;
+    private String resolucao;
+    private double luminosidade;
+
+    public EquipamentoProjecao(int dias) {
+        super(dias);
+    }
 }
