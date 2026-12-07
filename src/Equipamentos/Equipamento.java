@@ -6,6 +6,10 @@ public class Equipamento {
     private double diaria;
     private int dias;
 
+    public boolean emUso(){
+        return !this.disponivel;
+    }
+
     public Equipamento(int dias) { // Construtor
         this.dias = dias;
     }

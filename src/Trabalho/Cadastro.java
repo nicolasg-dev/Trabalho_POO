@@ -1,6 +1,7 @@
+package Trabalho;
 import java.util.ArrayList;
 
-import Equipamentos.Equipamento;
+import Equipamentos.*;
 
 public class Cadastro {
     private ArrayList<Equipamento> equipamentoList = new ArrayList<>();
@@ -14,13 +15,21 @@ public class Cadastro {
         clientesList.add(c);
     }
 
+    public ArrayList<Equipamento> getEquipamentos(){
+        return equipamentoList;
+    }
+
+    public ArrayList<Cliente> getClientes(){
+        return clientesList;
+    }
+
     public void printClientes(){
         for (Cliente c : clientesList){
             c.printCliente();
         }
     }
 
-    public void printEquipamentos(int codigo){
+    public void printEquipamentos(){
         for (Equipamento e : equipamentoList){
             e.printEquipamento();
         }

@@ -1,6 +1,7 @@
+package Trabalho;
 import java.util.ArrayList;
 
-import Equipamentos.Equipamento;
+import Equipamentos.*;
 
 public class Main {
     public static void main (String[] args){
