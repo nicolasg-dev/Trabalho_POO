@@ -12,6 +12,11 @@ public class Equipamento {
 
     public Equipamento(int dias) { // Construtor
         this.dias = dias;
+        this.disponivel = true;
+    }
+
+    public void alteraDisponivel(){
+        this.disponivel = !this.disponivel;
     }
 
     public void alteraCodigo(int codigo){
