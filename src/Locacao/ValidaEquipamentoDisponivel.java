@@ -1,7 +1,7 @@
-package Locacao;
-import Equipamentos.*;
+package locacao;
+import equipamentos.*;
 
-public class ValidaLocacao {
+public class ValidaEquipamentoDisponivel {
     public void validar(Equipamento e) throws LocacaoException{
         if (e.emUso()) {
             throw new LocacaoException("Equipamento em uso");

@@ -1,4 +1,4 @@
-package Locacao;
+package locacao;
 public class LocacaoException extends Exception {
 
     public LocacaoException(String mensagem) {

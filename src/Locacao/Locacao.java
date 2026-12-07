@@ -1,14 +1,23 @@
-package Locacao;
+package locacao;
 import java.util.ArrayList;
-import Equipamentos.*;
-import Trabalho.*;
+import equipamentos.*;
+import trabalho.*;
 
 public class Locacao {
-    private int clienteid;
+    private int id_cliente;
     private int codigo_equipamento;
 
-    ValidaLocacao valida = new ValidaLocacao();
-    private ArrayList<Locacao> locacoesList = new ArrayList<>();
+    public int getId(){
+        return this.id_cliente;
+    }
+
+    public int getCodigo(){
+        return this.codigo_equipamento;
+    }
+
+    
+    ValidaEquipamentoDisponivel valida1 = new ValidaEquipamentoDisponivel();
+    ValidaLocacaoFeita valida2 = new ValidaLocacaoFeita();
     private ArrayList<Equipamento> equipamentoList;
     private ArrayList<Cliente> clientesList;
     public Locacao (Cadastro cadastro){ // Construtor recebe instancia de cadastro
@@ -18,12 +27,14 @@ public class Locacao {
 
     public void registraLocacao(Cliente c, Equipamento e){
             try {
-                valida.validar(e);
+                valida1.validar(e); // Chama a classe validar para validar se o equipamento está disponível
+                valida2.validar(c, e.getCodigo()); // Verifica se o cliente já alocou o equipamento
             } catch (LocacaoException erro){
                 System.out.println(erro.getMessage());
             }
 
-            this.locacao
+            this.id_cliente = c.getId();
+            this.codigo_equipamento = e.getCodigo();
             e.alteraDisponivel();
     }
 }

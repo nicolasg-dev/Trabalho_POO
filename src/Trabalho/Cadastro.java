@@ -1,7 +1,7 @@
-package Trabalho;
+package trabalho;
 import java.util.ArrayList;
 
-import Equipamentos.*;
+import equipamentos.*;
 
 public class Cadastro {
     private ArrayList<Equipamento> equipamentoList = new ArrayList<>();

@@ -1,4 +1,4 @@
-package Equipamentos;
+package equipamentos;
 public class EquipamentoIluminacao extends Equipamento {
     private double potencia;
     private String tipo;

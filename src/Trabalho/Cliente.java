@@ -1,5 +1,12 @@
-package Trabalho;
+package trabalho;
+
+import java.util.ArrayList;
+
+import locacao.Locacao;
+
+
 public class Cliente {
+    private ArrayList<Locacao> locacoesList = new ArrayList<>();
     private int id;
     private String nome;
     private String telefone;
@@ -21,6 +28,26 @@ public class Cliente {
         this.email = email;
     }
 
+    public void fazerLocacao(Locacao l){
+        this.locacoesList.add(l);
+    }
+
+    public boolean jaAlocado(int codigo){
+        for (Locacao l : locacoesList){
+            if (l.getCodigo() == codigo) return true;
+        } 
+        return false;
+    }   
+
+    public int getId(){
+        return this.id;
+    }
+
+    public void listarAlocacoes(){
+        for (Locacao l : locacoesList){
+            System.out.printf("Nome: %s; Telefone: %s; Email: %s\n",this.nome, this.telefone, this.email);
+        } 
+    }
     public void printCliente(){
         System.out.printf("Id: %d; Nome: %s; Telefone: %s; Email: %s\n", this.id, this.nome, this.telefone, this.email);
     }

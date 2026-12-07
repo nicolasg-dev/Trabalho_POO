@@ -1,4 +1,4 @@
-package Equipamentos;
+package equipamentos;
 public class Equipamento {
     private boolean disponivel;
     private int codigo;

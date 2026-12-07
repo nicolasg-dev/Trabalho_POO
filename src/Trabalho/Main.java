@@ -1,7 +1,7 @@
-package Trabalho;
+package trabalho;
 import java.util.ArrayList;
 
-import Equipamentos.*;
+import equipamentos.*;
 
 public class Main {
     public static void main (String[] args){
