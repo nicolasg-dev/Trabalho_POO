@@ -17,7 +17,7 @@ public class Cliente {
     }
 
     public String getNome(){
-        return this.nome = nome;
+        return this.nome;
     }
 
     public void alteraNome(String descricao) {
