@@ -15,6 +15,10 @@ public class Equipamento {
         this.disponivel = true;
     }
 
+    public void alteraDias(int dias){
+        this.dias = dias;
+    }
+
     public void alteraDisponivel(){
         this.disponivel = !this.disponivel;
     }
@@ -37,6 +41,10 @@ public class Equipamento {
 
     public double getDiaria() {
         return diaria;
+    }
+
+    public String getDescricao(){
+        return descricao;
     }
 
     public void printEquipamento(){

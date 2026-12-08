@@ -34,4 +34,10 @@ public class Cadastro {
             e.printEquipamento();
         }
     }
+
+    public void printEquipamentosDisponiveis(){
+        for (Equipamento e : equipamentoList){
+            if (!e.emUso()) e.printEquipamento();
+        }
+    }    
 }
