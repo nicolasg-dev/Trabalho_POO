@@ -16,6 +16,10 @@ public class Cliente {
         this.id = id;
     }
 
+    public String getNome(){
+        return this.nome = nome;
+    }
+
     public void alteraNome(String descricao) {
         this.nome = descricao;
     }
@@ -44,11 +48,15 @@ public class Cliente {
     }
 
     public void listarAlocacoes(){
+        if(locacoesList.isEmpty()){
+            System.out.println("Nenhuma locação foi registrada para o cliente: " + getNome());
+            return;
+        }
         for (Locacao l : locacoesList){
             System.out.printf("Nome: %s; Telefone: %s; Email: %s\n",this.nome, this.telefone, this.email);
         } 
     }
     public void printCliente(){
-        System.out.printf("Id: %d; Nome: %s; Telefone: %s; Email: %s\n", this.id, this.nome, this.telefone, this.email);
+        System.out.printf("Id: %d; Nome: %s; Telefone: %s; Email: %s\n", this.id, getNome(), this.telefone, this.email);
     }
 }

@@ -1,9 +1,14 @@
 package equipamentos;
 public class EquipamentoSom extends Equipamento {
-    double potencia;
-    int canais;
+    private double potencia;
+    private int canais;
 
-    public EquipamentoSom(int dias) {
+    @Override
+    public double calcularValorLocacao(int dias) {
+        return getDiaria() * dias;
+    }
+
+    private EquipamentoSom(int dias) {
         super(dias);
     }
 }

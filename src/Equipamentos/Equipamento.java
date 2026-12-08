@@ -35,7 +35,15 @@ public class Equipamento {
         return this.codigo;
     }
 
+    public double getDiaria() {
+        return diaria;
+    }
+
     public void printEquipamento(){
         System.out.printf("Codigo: %d; Descrição: %s; Valor Diaria %f; Dias: %d\n", this.codigo, this.descricao, this.diaria, this.dias);
+    }
+
+    public double calcularValorLocacao(int dias){
+        return getDiaria() * dias;
     }
 }
