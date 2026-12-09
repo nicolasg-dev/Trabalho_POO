@@ -15,4 +15,13 @@ public class EquipamentoProjecao extends Equipamento {
     public EquipamentoProjecao(int dias) {
         super(dias);
     }
+    
+    public void alteraResolucao(String res){
+        this.resolucao = res;
+    }
+
+    public void alteraLuminosidade(double lum){
+        this.luminosidade = lum;
+    }
+    
 }

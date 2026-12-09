@@ -11,4 +11,12 @@ public class EquipamentoIluminacao extends Equipamento {
     public EquipamentoIluminacao(int dias) {
         super(dias);
     }
+    
+    public void alteraPotencia(double pot){
+        this.potencia = pot;
+    }
+
+    public void alteraTipo(String tipo){
+        this.tipo = tipo;
+    }
 }

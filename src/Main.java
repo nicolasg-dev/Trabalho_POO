@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import equipamentos.*;
 import locacao.*;
 import trabalho.*;
+import interfaceGrafica.TelaInterface;
 
 public class Main {
     public static void main (String[] args){
@@ -50,8 +51,8 @@ public class Main {
 
         cadastro.cadastraEquipamento(e1);
         cadastro.cadastraEquipamento(e2);
-
-        GUI gui = new GUI(cadastro, l);
-        gui.executar();
+        
+        new TelaInterface(cadastro).setVisible(true);
+;
     }
 }

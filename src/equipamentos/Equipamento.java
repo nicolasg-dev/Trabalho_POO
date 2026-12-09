@@ -11,7 +11,7 @@ public class Equipamento {
     }
 
     public Equipamento(int dias) { // Construtor
-        this.dias = dias;
+        this.dias = 0;
         this.disponivel = true;
     }
 

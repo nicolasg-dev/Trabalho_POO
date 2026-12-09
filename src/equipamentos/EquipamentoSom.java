@@ -8,7 +8,16 @@ public class EquipamentoSom extends Equipamento {
         return getDiaria() * dias;
     }
 
-    private EquipamentoSom(int dias) {
+    public EquipamentoSom(int dias) {
         super(dias);
     }
+
+    public void alteraPotencia(double pot){
+        this.potencia = pot;
+    }
+
+    public void alteraCanais(int can){
+        this.canais = can;
+    }
+
 }
