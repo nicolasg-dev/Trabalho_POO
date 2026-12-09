@@ -19,24 +19,27 @@ public class Locacao {
 
     ValidaEquipamentoDisponivel valida1 = new ValidaEquipamentoDisponivel();
     ValidaLocacaoFeita valida2 = new ValidaLocacaoFeita();
-    private ArrayList<Equipamento> equipamentoList;
+    ValidaDias valida3 = new ValidaDias();
+
+/*     private ArrayList<Equipamento> equipamentoList;
     private ArrayList<Cliente> clientesList;
     public Locacao (Cadastro cadastro){ // Construtor recebe instancia de cadastro
         this.equipamentoList = cadastro.getEquipamentos();
         this.clientesList = cadastro.getClientes();
-    }
+    } */
 
     public void registraLocacao(Cliente c, Equipamento e, int dias) throws LocacaoException {
-        if (dias <= 0) {
-            throw new LocacaoException("Quantidade de dias deve ser maior que zero!");
+        try {
+            valida3.validar(dias); // Verifica se dias eh > 0
+            valida1.validar(e); // Chama a classe validar para validar se o equipamento está disponível
+            valida2.validar(c, e.getCodigo()); // Verifica se o cliente já alocou o equipamento
+        } catch (LocacaoException exception){
+            System.out.println(exception.getMessage());
         }
-        valida1.validar(e); // Chama a classe validar para validar se o equipamento está disponível
-        valida2.validar(c, e.getCodigo()); // Verifica se o cliente já alocou o equipamento
-
+        this.cliente = c;
+        this.equipamento = e;        
         this.diasContratados = dias;
         this.equipamento.alteraDias(dias);
-        this.cliente = c;
-        this.equipamento = e;
         e.alteraDisponivel();
         c.fazerLocacao(this);
         this.terminada = false;
@@ -60,7 +63,7 @@ public class Locacao {
 
     public void printLocacao(){
         if (equipamento.emUso()){
-            System.out.printf("Locacao do cliente: %s;\nEquipamento: %s, locado por %d dias\n", this.cliente.getNome(), this.equipamento.getDescricao(), this.diasContratados);
+            System.out.printf("Locacao do cliente: %s;\nEquipamento: %s, locado por %d dias\nTerminada - %b\n\n", this.cliente.getNome(), this.equipamento.getDescricao(), this.diasContratados, this.terminada);
         }
     }
 }

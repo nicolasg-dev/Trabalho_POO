@@ -53,7 +53,7 @@ public class Cliente {
             return;
         }
         for (Locacao l : locacoesList){
-            System.out.printf("Nome: %s; Telefone: %s; Email: %s\n",this.nome, this.telefone, this.email);
+            l.printLocacao();
         } 
     }
     public void printCliente(){

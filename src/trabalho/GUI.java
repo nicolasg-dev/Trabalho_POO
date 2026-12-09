@@ -1,9 +1,7 @@
 package trabalho;
 
 import java.util.Scanner;
-
 import locacao.Locacao;
-
 import java.util.ArrayList;
 
 public class GUI{
@@ -19,7 +17,7 @@ public class GUI{
         int opcao;
         do {
             System.out.println("\nMenu\n");
-            System.out.println("\nO que deseja fazer:");
+            System.out.println("O que deseja fazer:");
             System.out.println("1. Listar equipamentos cadastrados");
             System.out.println("2. Listar equipamentos disponíveis");
             System.out.println("3. Listar clientes");
@@ -39,11 +37,23 @@ public class GUI{
                         l.printLocacao();
                     }
                 }
-                case 5 -> System.out.println("\nSaindo. ");
-                case 6 -> System.out.println("\nSaindo. ");
+                case 5 -> {
+                    
+                    System.out.print("Digite o nome do cliente: ");
+                    String nome_cliente = scanner.next();
+
+                    ArrayList<Cliente> cList = cadastro.getClientes();
+                    for (Cliente c : cList){
+                        if (nome_cliente.equals(c.getNome())) c.listarAlocacoes();
+                    }             
+                }
+                case 6 -> {
+                    System.out.println("\nSaindo. ");
+                    scanner.close();
+                }
                 default -> System.out.println("\nOpção inválida. ");
 
             }
-        } while (opcao != 5);
+        } while (opcao != 6);
     }
 }
