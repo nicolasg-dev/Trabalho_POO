@@ -68,7 +68,7 @@ public class TelaInterface extends JFrame {
     private void listarEquipamentos() {
         areaTexto.setText("");
         for (Equipamento eq : cadastro.getEquipamentos()) {
-            areaTexto.append("Código: " + "; "  + eq.getCodigo() + "Descrição: " + eq.getDescricao() + "; " + eq.toString() + "\n");
+            areaTexto.append("Código: " + eq.getCodigo() + "; " + "Descrição: " + eq.getDescricao() + "; " + eq.toString() + "\n");
         }
     }
 
