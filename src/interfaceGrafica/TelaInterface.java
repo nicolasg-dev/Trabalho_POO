@@ -21,13 +21,13 @@ public class TelaInterface extends JFrame {
         this.cadastro = cadastro;
 
         setTitle("Locação");
-        setSize(550, 400);
+        setSize(600, 400);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); //desligar o programa ao fechar a janela
-        setLayout(new FlowLayout(FlowLayout.LEFT, 8, 8));
+        setLayout(new FlowLayout(FlowLayout.CENTER, 8, 8));
 
         comboCategoria = new JComboBox<>(new String[]{"Som", "Iluminação", "Projeção"});
         campoCodigo = new JTextField(6);
-        campoDescricao = new JTextField(16);
+        campoDescricao = new JTextField(14);
         campoDiaria = new JTextField(7);
         campoPotenciaOuLumens = new JTextField(7);
         campoExtra = new JTextField(10);
@@ -42,11 +42,11 @@ public class TelaInterface extends JFrame {
 
         add(new JLabel("Categoria:"));
         add(comboCategoria);
-        add(new JLabel("Código:"));
+        add(new JLabel("ID:"));
         add(campoCodigo);
         add(new JLabel("Descrição:"));
         add(campoDescricao);
-        add(new JLabel("Diária:"));
+        add(new JLabel("Diária R$:"));
         add(campoDiaria);
         add(new JLabel("Potência/Lúmens:"));
         add(campoPotenciaOuLumens);
@@ -94,53 +94,27 @@ public class TelaInterface extends JFrame {
 
     private void cadastrarEquipamento() {
         try {
-            int codigo = Integer.valueOf(campoCodigo.getText());    
-            String Descricao = campoDescricao.getText();
-            double diaria = Double.valueOf(campoDiaria.getText());
-            String selecionado = (String) comboCategoria.getSelectedItem();
-            double potencia;         
-            EquipamentoSom e1 = new EquipamentoSom(0);
-            EquipamentoIluminacao e2 = new EquipamentoIluminacao(0);
-            EquipamentoProjecao e3 = new EquipamentoProjecao(0);
+            String cat = (String) comboCategoria.getSelectedItem();
+            int codigo = Integer.parseInt(campoCodigo.getText().trim());
+            String desc = campoDescricao.getText().trim();
+            double diaria = Double.parseDouble(campoDiaria.getText().trim());
+            double valor1 = Double.parseDouble(campoPotenciaOuLumens.getText().trim());
+            String extra = campoExtra.getText().trim();
 
-            switch (selecionado) {
-                case "Som":
-                    potencia = Double.valueOf(campoPotenciaOuLumens.getText());
-                    int canais = Integer.valueOf(campoExtra.getText());
-                    e1.alteraCanais(canais);
-                    e1.alteraPotencia(potencia);
-                    e1.alteraCodigo(codigo);
-                    e1.alteraDescricao(Descricao);
-                    e1.alteraDiaria(diaria);                    
-                    cadastro.cadastraEquipamento(e1);
-                    break;
-                case "Iluminação":
-                    potencia = Double.valueOf(campoPotenciaOuLumens.getText());
-                    String tipo = campoExtra.getText();
-                    e2.alteraTipo(tipo);
-                    e2.alteraPotencia(potencia);
-                    e2.alteraCodigo(codigo);
-                    e2.alteraDescricao(Descricao);
-                    e2.alteraDiaria(diaria);                    
-                    cadastro.cadastraEquipamento(e2);
-                    break;
-                case "Projeção":
-                    String res = campoExtra.getText();
-                    double lum = Double.valueOf(campoPotenciaOuLumens.getText());
-                    e3.alteraResolucao(res);
-                    e3.alteraLuminosidade(lum);
-                    e3.alteraCodigo(codigo);
-                    e3.alteraDescricao(Descricao);
-                    e3.alteraDiaria(diaria);                    
-                    cadastro.cadastraEquipamento(e3);
-                    break;
-                default:
-                    break;
+            Equipamento eq;
+            if ("Som".equals(cat)) {
+                int canais = Integer.parseInt(extra);
+                eq = new EquipamentoSom(codigo, desc, diaria, valor1, canais);
+            } else if ("Iluminação".equals(cat)) {
+                eq = new EquipamentoIluminacao(codigo, desc, diaria, extra, valor1);
+            } else {
+                eq = new EquipamentoProjecao(codigo, desc, diaria, extra, valor1);
             }
 
+            cadastro.cadastraEquipamento(eq);
             areaTexto.setText("Equipamento cadastrado!\n");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erro ao cadastrar equipamento.");
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Digite números válidos.");
         }
     }
     

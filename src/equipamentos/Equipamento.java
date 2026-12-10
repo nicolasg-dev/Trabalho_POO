@@ -1,5 +1,12 @@
 package equipamentos;
 public class Equipamento {
+    @Override
+    public String toString() {
+        String status = emUso() ? "Em uso" : "Disponível";
+        return String.format("Código: %d / %s / Diária: R$ %.2f / %s",
+                getCodigo(), getDescricao(), getDiaria(), status);
+    }
+
     private boolean disponivel;
     private int codigo;
     private String descricao;
@@ -9,9 +16,11 @@ public class Equipamento {
     public boolean emUso(){
         return !this.disponivel;
     }
-
-    public Equipamento(int dias) { // Construtor
-        this.dias = 0;
+    
+    public Equipamento(int codigo, String descricao, double diaria) {
+        this.codigo = codigo;
+        this.descricao = descricao;
+        this.diaria = diaria;
         this.disponivel = true;
     }
 

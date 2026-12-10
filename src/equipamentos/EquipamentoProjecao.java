@@ -12,8 +12,10 @@ public class EquipamentoProjecao extends Equipamento {
         return valorBase;
     }
 
-    public EquipamentoProjecao(int dias) {
-        super(dias);
+    public EquipamentoProjecao(int codigo, String descricao, double diaria, String resolucao, double luminosidade) {
+        super(codigo, descricao, diaria);
+        this.resolucao = resolucao;
+        this.luminosidade = luminosidade;
     }
     
     public void alteraResolucao(String res){
