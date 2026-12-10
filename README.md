@@ -14,7 +14,7 @@ Projeto acadêmico em Java desenvolvido para praticar os conceitos de programaç
 
 - Java
 - Swing (interface gráfica)
-- 
+
 ## Uso de inteligência artificial
 
 Somente este arquivo README.md foi escrito com auxílio de inteligência artificial. O código-fonte do projeto não foi escrito por IA, mas sim integralmente pelos alunos envolvidos.
