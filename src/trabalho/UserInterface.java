@@ -4,10 +4,10 @@ import java.util.Scanner;
 import locacao.Locacao;
 import java.util.ArrayList;
 
-public class GUI{
+public class UserInterface{
     Cadastro cadastro;    
     ArrayList<Locacao> locacoesList;
-    public GUI(Cadastro cadastro, ArrayList<Locacao> l){ // Construtor
+    public UserInterface(Cadastro cadastro, ArrayList<Locacao> l){ // Construtor
         this.cadastro = cadastro;
         this.locacoesList = l;
     }

@@ -6,7 +6,7 @@ import trabalho.*;
 import interfaceGrafica.TelaInterface;
 
 public class Main {
-         static void main (String[] args){
+        static void main (String[] args){
         ArrayList<Locacao> l = new ArrayList<>();
         Cadastro cadastro = new Cadastro();
         Cliente c1 = new Cliente();
